@@ -4,22 +4,20 @@ import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState("user");
+
   const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
-  e.preventDefault();
-  login(username, role);
+    e.preventDefault();
+    login(username, role);
 
-  // Navigate to correct dashboard based on role
-  if (role === "admin") {
-    navigate("/admin/dashboard");
-  } else {
-    navigate("/dashboard");
-  }
-};
-
+    if (role === "admin") navigate("/admin/dashboard");
+    else navigate("/dashboard");
+  };
 
   return (
     <div
@@ -37,78 +35,148 @@ const Login = () => {
         style={{
           background: "#fff",
           padding: "40px 30px",
-          borderRadius: "12px",
+          borderRadius: "16px",
           boxShadow: "0 10px 25px rgba(0, 0, 0, 0.15)",
           width: "100%",
-          maxWidth: "400px",
+          maxWidth: "420px",
           display: "flex",
           flexDirection: "column",
-          gap: "20px",
+          gap: "22px",
+          boxSizing: "border-box",
         }}
       >
-        <h2 style={{ textAlign: "center", marginBottom: "10px", color: "#333" }}>
+        <h2
+          style={{
+            textAlign: "center",
+            marginBottom: "5px",
+            color: "#333",
+            fontSize: "26px",
+            fontWeight: "600",
+          }}
+        >
           Login to Your Account
         </h2>
 
+        {/* USERNAME */}
         <input
           type="text"
-          placeholder="Username"
+          placeholder="Enter Email or Username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           required
           style={{
-            padding: "14px 18px",
-            borderRadius: "8px",
-            border: "1.5px solid #ddd",
-            fontSize: "16px",
-            outline: "none",
-            transition: "border-color 0.3s",
+            ...inputStyle,
           }}
-          onFocus={(e) => (e.target.style.borderColor = "#6b73ff")}
-          onBlur={(e) => (e.target.style.borderColor = "#ddd")}
         />
 
+        {/* PASSWORD */}
+        <div style={{ width: "100%", position: "relative" }}>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            style={{
+              ...inputStyle,
+              paddingRight: "50px",
+            }}
+          />
+
+          <span
+            onClick={() => setShowPassword(!showPassword)}
+            style={{
+              position: "absolute",
+              right: 15,
+              top: "50%",
+              transform: "translateY(-50%)",
+              cursor: "pointer",
+              fontSize: "18px",
+              color: "#555",
+            }}
+          >
+            {showPassword ? "👁️" : "👁️‍🗨️"}
+          </span>
+        </div>
+
+        {/* ROLE DROPDOWN */}
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
           style={{
-            padding: "14px 18px",
-            borderRadius: "8px",
-            border: "1.5px solid #ddd",
-            fontSize: "16px",
-            outline: "none",
+            ...inputStyle,
+            appearance: "none",
             cursor: "pointer",
-            transition: "border-color 0.3s",
           }}
-          onFocus={(e) => (e.target.style.borderColor = "#6b73ff")}
-          onBlur={(e) => (e.target.style.borderColor = "#ddd")}
         >
           <option value="user">User</option>
           <option value="admin">Admin</option>
         </select>
 
+        {/* LOGIN BUTTON */}
         <button
           type="submit"
           style={{
-            backgroundColor: "#6b73ff",
-            color: "white",
-            padding: "14px",
-            borderRadius: "8px",
-            border: "none",
-            fontWeight: "bold",
-            fontSize: "16px",
-            cursor: "pointer",
-            boxShadow: "0 4px 12px rgba(107, 115, 255, 0.5)",
-            transition: "background-color 0.3s",
+            ...loginButtonStyle,
           }}
-          onMouseEnter={(e) => (e.target.style.backgroundColor = "#4a54e1")}
-          onMouseLeave={(e) => (e.target.style.backgroundColor = "#6b73ff")}
         >
           Login
+        </button>
+        <div style={{display:'flex',justifyContent:'center'}}>  <h3>--------------OR--------------</h3></div>
+      
+        {/* SIGNUP BUTTON */}
+        <button
+          type="button"
+          onClick={() => navigate("/auth-signup")}
+          style={{
+            ...signupButtonStyle,
+          }}
+        >
+          Create New Account
         </button>
       </form>
     </div>
   );
+};
+
+/* INPUT STYLING FIXED HERE */
+const inputStyle = {
+  width: "100%",
+  padding: "14px 18px",
+  borderRadius: "10px",
+  border: "1.5px solid #ddd",
+  backgroundColor: "#eef3ff",
+  fontSize: "16px",
+  outline: "none",
+  boxSizing: "border-box", // IMPORTANT FIX
+  transition: "0.3s",
+};
+
+const loginButtonStyle = {
+  background: "linear-gradient(135deg, #6b73ff, #5a63f2)",
+  color: "white",
+  padding: "14px",
+  borderRadius: "10px",
+  border: "none",
+  textAlign: "center",
+  fontWeight: "bold",
+  fontSize: "16px",
+  cursor: "pointer",
+  transition: "0.3s",
+  boxShadow: "0 4px 12px rgba(107, 115, 255, 0.5)",
+};
+
+const signupButtonStyle = {
+  background: "#fff",
+  color: "#6b73ff",
+  padding: "14px",
+  borderRadius: "10px",
+  border: "2px solid #6b73ff",
+  textAlign: "center",
+  fontWeight: "bold",
+  fontSize: "16px",
+  cursor: "pointer",
+  transition: "0.3s",
 };
 
 export default Login;

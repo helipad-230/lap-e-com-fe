@@ -4,16 +4,21 @@ import Login from "./pages/Login";
 import { getDashboardRoutes } from "./routes/dashboardRoutes";
 import ProductDetails from "./pages/ProductDetails";
 import { useAuth } from "./context/AuthContext";
-
+import Signup from "./pages/SignUp";
 const App = () => {
-  const {user} = useAuth()
+  const { user } = useAuth();
   return (
     <Routes>
       {/* PUBLIC ROUTES */}
-            <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Navigate to="/auth-login" />} />
+      <Route
+        path="/"
+        element={
+          user ? <Navigate to="/dashboard" /> : <Navigate to="/auth-login" />
+        }
+      />
       {/* Login route */}
       <Route path="/auth-login" element={<Login />} />
-
+      <Route path="/auth-signup" element={<Signup />} />
       <Route path="/product/:id" element={<ProductDetails />} />
       <Route path="/login" element={<Login />} />
 
@@ -21,6 +26,6 @@ const App = () => {
       {getDashboardRoutes(user)}
     </Routes>
   );
-}
+};
 
 export default App;
